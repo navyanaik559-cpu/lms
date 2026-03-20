@@ -17,7 +17,7 @@ export const clerkWebhooks = async (req, res) => {
     switch (type) {
       case "user.created": {
         const userData = {
-          clerkId: data.id, // use clerkId instead of _id
+          _id: data.id,
           email: data.email_addresses[0].email_address,
           name: `${data.first_name} ${data.last_name}`,
           imageUrl: data.image_url,
@@ -32,12 +32,12 @@ export const clerkWebhooks = async (req, res) => {
           name: `${data.first_name} ${data.last_name}`,
           imageUrl: data.image_url,
         };
-        await User.findOneAndUpdate({ clerkId: data.id }, userData, { new: true });
+        await User.findByIdAndUpdate(data.id, userData);
         return res.json({ success: true });
       }
 
       case "user.deleted": {
-        await User.findOneAndDelete({ clerkId: data.id });
+        await User.findByIdAndDelete(data.id);
         return res.json({ success: true });
       }
 
